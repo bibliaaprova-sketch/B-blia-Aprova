@@ -159,29 +159,50 @@
         .hero-content {
             position: relative;
             z-index: 10;
-            min-height: 300vh; /* Needed for ScrollTrigger length */
+            min-height: 400vh; /* Increased for more scroll space */
         }
         .hero-text-sticky {
             position: sticky;
             top: 0;
             height: 100vh;
             display: flex;
-            align-items: center;
-            padding-left: 5%;
+            align-items: flex-end; /* Align to bottom */
+            justify-content: flex-start; /* Align to left */
+            padding-left: 6%;
+            padding-bottom: 8vh; /* Keep it near the bottom */
             pointer-events: none;
         }
         .hero-text-sticky > div {
             pointer-events: auto;
+            display: flex;
+            flex-direction: row; /* Horizontal line */
+            align-items: center;
+            gap: 2rem;
+            width: 100%;
+            max-width: 100% !important;
         }
 
-        /* Premium Buttons */
-        .beam-button {
-            position: relative;
-            overflow: hidden;
-            background: var(--jungle-500);
-            color: #FFFFFF;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+        .hero-title {
+            font-size: 1.5rem !important; /* Significantly smaller */
+            margin-bottom: 0 !important;
+            white-space: nowrap;
+        }
+
+        .hero-desc {
+            font-size: 0.9rem !important; /* Significantly smaller */
+            max-width: 400px !important;
+            margin-bottom: 0 !important;
+            border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+            padding-left: 1.5rem !important;
+            opacity: 0.7;
+        }
+
+        .hero-btns {
+            gap: 1rem !important;
+        }
+        .hero-btns button {
+            padding: 0.6rem 1.2rem !important;
+            font-size: 0.7rem !important;
         }
         .beam-button::before {
             content: '';
@@ -253,8 +274,8 @@
     <nav class="fixed top-0 w-full z-50 h-20 flex items-center glass-nav translate-y-[-100%]" id="main-nav">
         <div class="max-w-7xl mx-auto px-6 w-full flex items-center justify-between">
             <div class="flex items-center gap-3 cursor-pointer group">
-                <div class="w-10 h-10 bg-jungle-500 text-white flex items-center justify-center rounded-sm transition-transform duration-500 group-hover:rotate-180">
-                    <iconify-icon icon="ph:book-open-fill" class="text-xl"></iconify-icon>
+                <div class="w-10 h-10 bg-navy-800 text-white flex items-center justify-center rounded-sm transition-transform duration-500 group-hover:rotate-180 border border-white/10">
+                    <iconify-icon icon="ph:asterisk-bold" class="text-xl"></iconify-icon>
                 </div>
                 <div class="flex flex-col">
                     <span class="font-display font-bold tracking-[0.2em] text-sm text-white">BÍBLIA APROVA</span>
@@ -263,10 +284,9 @@
             </div>
             
             <div class="hidden md:flex items-center gap-8 font-mono text-[11px] font-medium tracking-[0.15em] uppercase text-gray-300">
-                <a href="#" class="hover:text-jungle-400 transition-colors">Início</a>
-                <a href="#" class="hover:text-jungle-400 transition-colors">Cursos</a>
-                <a href="#" class="hover:text-jungle-400 transition-colors">Sobre</a>
-                <a href="#" class="hover:text-jungle-400 transition-colors">Contato</a>
+                <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Início</a>
+                <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Sobre</a>
+                <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Estudos</a>
             </div>
 
             <button class="hidden md:block beam-button px-6 py-2.5 text-[10px] font-bold font-mono uppercase tracking-[0.2em] rounded-sm">
@@ -288,26 +308,26 @@
     <!-- CONTENT -->
     <section class="hero-content">
         <div class="hero-text-sticky">
-            <div class="max-w-2xl">
-                <div class="mb-6 flex items-center gap-4 opacity-0" id="hero-tag">
-                    <div class="h-px w-12 bg-jungle-500"></div>
-                    <span class="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-jungle-400">Projeto Educacional</span>
+            <div id="hero-group-container">
+                <div class="flex items-center gap-4 opacity-0" id="hero-tag">
+                    <div class="h-px w-8 bg-jungle-500"></div>
+                    <span class="font-mono text-[9px] font-bold uppercase tracking-[0.3em] text-jungle-400">01 // Projeto Educacional</span>
                 </div>
                 
-                <h1 class="font-display text-[2.5rem] lg:text-[4.5rem] leading-[1.1] tracking-tighter text-white uppercase mb-8 hero-title" id="hero-title">
-                    Comece seu Estudo Bíblico de forma gratuita
+                <h1 class="font-display text-white uppercase hero-title glow-on-hover" id="hero-title">
+                    Bíblia Aprova
                 </h1>
                 
-                <p class="font-sans text-lg text-gray-300 font-light leading-relaxed max-w-lg border-l border-jungle-500/30 pl-6 mb-10 opacity-0" id="hero-desc">
-                    O Bíblia Aprova é um projeto educacional que organiza o aprendizado da Bíblia em uma sequência estruturada de estudos, desenvolvidos para ajudar pessoas a compreender os textos bíblicos de forma clara e organizada.
+                <p class="font-sans text-gray-300 font-light leading-relaxed hero-desc" id="hero-desc">
+                    Comece seu Estudo Bíblico de forma gratuita
                 </p>
                 
-                <div class="flex flex-wrap items-center gap-6 opacity-0 hero-btns" id="hero-btns">
-                    <button class="beam-button px-8 py-4 text-xs font-bold font-mono uppercase tracking-[0.2em] rounded flex items-center gap-3">
+                <div class="flex items-center gap-4 opacity-0 hero-btns" id="hero-btns">
+                    <button class="beam-button rounded-sm flex items-center gap-3 group">
                         Começar um estudo
-                        <iconify-icon icon="ph:arrow-right-light" width="16"></iconify-icon>
+                        <iconify-icon icon="ph:arrow-right-bold" width="14" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
                     </button>
-                    <button class="beam-button-outline px-8 py-4 text-xs font-bold font-mono uppercase tracking-[0.2em] rounded flex items-center gap-3">
+                    <button class="beam-button-outline rounded-sm">
                         Conhecer plataforma
                     </button>
                 </div>
@@ -384,26 +404,48 @@
                 }
             });
 
-            // 2. Entrance Animations
-            const splitTitle = new SplitType('#hero-title', { types: 'lines, words' });
-            
-            const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+            // 2. Entrance & Scroll Blur Animations
+            const tl = gsap.timeline();
 
-            tl.to("#main-nav", { y: 0, opacity: 1, duration: 1.2 })
-              .from("#hero-tag", { opacity: 0, x: -30, duration: 1 }, "-=0.8")
-              .to("#hero-tag", { opacity: 1, duration: 0.2 }, "-=1")
-              .from(splitTitle.words, {
-                  y: 60,
-                  opacity: 0,
-                  rotationX: -60,
-                  stagger: 0.03,
-                  duration: 1.5,
-                  transformOrigin: "left top"
-              }, "-=1")
-              .from("#hero-desc", { opacity: 0, x: -30, duration: 1.2 }, "-=1.2")
-              .to("#hero-desc", { opacity: 1, duration: 0.2 }, "-=1.2")
-              .to("#hero-btns", { opacity: 1, duration: 0.2 }, "-=1.2")
+            // Set Initial states for staggered animation
+            gsap.set("#hero-tag", { x: -20, opacity: 0 });
+            gsap.set("#hero-title", { filter: "blur(10px)", opacity: 0, y: 20 });
+            gsap.set("#hero-desc", { x: -20, opacity: 0 });
+            gsap.set("#hero-btns", { y: 20, opacity: 0 });
+
+            // Initial Entrance Animation Path
+            tl.to("#main-nav", { y: 0, duration: 1.2, ease: "power4.out" })
+              .to("#hero-tag", { x: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=0.8")
+              .to("#hero-title", { filter: "blur(0px)", opacity: 1, y: 0, duration: 1.5, ease: "power4.out" }, "-=1.2")
+              .to("#hero-desc", { x: 0, opacity: 0.7, duration: 1.2, ease: "power4.out" }, "-=1.2")
+              .to("#hero-btns", { y: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=1")
               .to("#scroll-indicator", { opacity: 1, duration: 1 }, "-=0.5");
+
+            // Scroll-driven Blur & Fade (In/Out)
+            const scrollTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".hero-content",
+                    start: "10% top",
+                    end: "90% top",
+                    scrub: 1,
+                }
+            });
+
+            // Parallax element
+            gsap.to("#hero-group-container", {
+                scrollTrigger: {
+                    trigger: ".hero-content",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1,
+                },
+                y: -50, // Subtle parallax
+                ease: "none"
+            });
+
+            scrollTl
+                .to("#hero-group-container", { filter: "blur(0px)", opacity: 1, duration: 1 })
+                .to("#hero-group-container", { filter: "blur(15px)", opacity: 0, scale: 0.95, y: -40, duration: 1 });
 
             // 3. Navbar Scroll Effect
             ScrollTrigger.create({
