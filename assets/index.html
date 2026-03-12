@@ -8,7 +8,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     
     <!-- Icons -->
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
@@ -21,7 +21,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
                         display: ['Syncopate', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
@@ -57,6 +57,10 @@
                             '0%': { transform: 'translateX(-100%) skewX(-15deg)' },
                             '100%': { transform: 'translateX(200%) skewX(-15deg)' },
                         },
+                        brandingFloat: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-3px)' },
+                        }
                     }
                 }
             }
@@ -76,7 +80,7 @@
             background-color: #000;
             color: #FFFFFF;
             overflow-x: hidden;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         /* Ambient Noise */
@@ -115,14 +119,14 @@
 
         /* Glass Navbar */
         .glass-nav {
-            background: rgba(11, 17, 32, 0.1);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(11, 31, 59, 0.85); /* Strengthened for higher contrast */
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
         }
         .glass-nav.scrolled {
-            background: rgba(11, 17, 32, 0.8);
+            background: rgba(11, 31, 59, 0.7); /* Translucent Blue for blur visibility */
             height: 70px;
         }
 
@@ -140,7 +144,17 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: brightness(0.6) contrast(1.1);
+            object-position: center 45%; /* Pushed down slightly to avoid head cut by nav */
+            filter: brightness(1.05) contrast(1.1) saturate(1.1); /* Refined for new video */
+        }
+        /* Readability Overlay */
+        .hero-video-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 40%, rgba(11, 31, 59, 0.5) 100%);
+            z-index: 1;
+            pointer-events: none;
         }
 
         /* Background Glows */
@@ -167,72 +181,117 @@
             height: 100vh;
             display: flex;
             align-items: flex-end; /* Align to bottom */
-            justify-content: flex-start; /* Align to left */
-            padding-left: 6%;
-            padding-bottom: 8vh; /* Keep it near the bottom */
+            justify-content: space-between; /* Split: Left and Right */
+            padding-left: 5%;
+            padding-right: 5%;
+            padding-bottom: 12vh; /* Increased bottom padding */
+            padding-top: 140px; /* Safe Area: Prevent navbar overlap */
             pointer-events: none;
         }
         .hero-text-sticky > div {
             pointer-events: auto;
             display: flex;
-            flex-direction: row; /* Horizontal line */
-            align-items: center;
-            gap: 2rem;
-            width: 100%;
-            max-width: 100% !important;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .hero-side-left {
+            align-items: flex-start;
+        }
+        .hero-side-right {
+            align-items: flex-end;
         }
 
         .hero-title {
-            font-size: 1.5rem !important; /* Significantly smaller */
-            margin-bottom: 0 !important;
-            white-space: nowrap;
+            font-size: 5rem !important; /* Slightly reduced for better fit */
+            letter-spacing: -0.02em; /* Reduced spacing for elegance */
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+            transition: all 0.5s ease;
+            cursor: default;
+            text-align: left;
+            line-height: 1;
+            position: relative;
         }
-
-        .hero-desc {
-            font-size: 0.9rem !important; /* Significantly smaller */
-            max-width: 400px !important;
-            margin-bottom: 0 !important;
-            border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
-            padding-left: 1.5rem !important;
-            opacity: 0.7;
+        .hero-title::before {
+            content: attr(data-text);
+            position: absolute;
+            left: 0; /* Align fill from left */
+            top: 0;
+            white-space: nowrap;
+            width: 0;
+            overflow: hidden;
+        }
+        .hero-title:hover::before {
+            width: 101%; /* Slight over-width to ensure no letter is cut */
+        }
+        .hero-title:hover {
+            -webkit-text-stroke: 1px transparent;
         }
 
         .hero-btns {
-            gap: 1rem !important;
+            gap: 1.2rem !important;
+            display: flex;
+            flex-direction: row;
         }
         .hero-btns button {
-            padding: 0.6rem 1.2rem !important;
-            font-size: 0.7rem !important;
+            padding: 0.8rem 2rem !important;
+            font-size: 0.75rem !important;
+            border-radius: 999px !important; /* Rounded-full */
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+        }
+        .beam-button {
+            position: relative;
+            overflow: hidden;
+            background: #0B1120; /* Deep Navy */
+            color: #FFFFFF;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(11, 17, 32, 0.4); 
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .beam-button::before {
             content: '';
             position: absolute;
             top: 0; left: -100%;
-            width: 50%; height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
-            transform: skewX(-15deg);
+            width: 100%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-20deg);
         }
         .beam-button:hover::before {
-            animation: beam 1.5s infinite;
+            animation: beam 1.2s infinite;
         }
         .beam-button:hover {
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
-            transform: translateY(-2px) scale(1.02);
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
         }
 
         .beam-button-outline {
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             color: #FFFFFF;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(5px);
-            transition: all 0.3s;
+            background: rgba(11, 17, 32, 0.4); /* Translucent Navy */
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 6px;
         }
         .beam-button-outline:hover {
             border-color: #FFFFFF;
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
+            background: rgba(11, 17, 32, 0.7);
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(11, 17, 32, 0.3);
+        }
+
+        /* Icon Refinement */
+        iconify-icon {
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+            transition: transform 0.3s ease;
+        }
+        button:hover iconify-icon {
+            transform: scale(1.2);
         }
 
         /* SplitType Animations */
@@ -240,13 +299,75 @@
             overflow: hidden;
         }
         
+        /* Welcome Typographic Block - System 8 Strict */
+        .welcome-block {
+            position: absolute;
+            left: 5%;
+            bottom: 12vh;
+            display: flex;
+            flex-direction: row; /* Horizontal line guaranteed */
+            gap: 0.8rem;
+            align-items: center;
+            z-index: 30;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .text-reveal-wrapper {
+            overflow: hidden;
+            display: inline-flex;
+            vertical-align: bottom;
+        }
+        .text-reveal-content {
+            transform: translateY(110%);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+            display: block;
+        }
+        .reveal-active .text-reveal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .welcome-title-line {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.25rem; /* Minimalist & Clean */
+            font-weight: 500;
+            line-height: 1.5;
+            letter-spacing: 0.15em;
+            text-transform: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.4s ease;
+            cursor: default;
+            pointer-events: auto;
+        }
+        .welcome-title-line:hover {
+            transform: scale(1.03);
+            filter: brightness(1.2);
+        }
+        .line-navy { color: #0B1F3B; }
+        .line-green { 
+            color: #16C784; 
+            font-weight: 600;
+        }
+        
         /* Mobile Adjustments */
         @media (max-width: 768px) {
+            .welcome-block {
+                bottom: 8vh;
+                left: 5%;
+                flex-direction: row;
+                gap: 0.5rem;
+                justify-content: flex-start;
+            }
+            .welcome-title-line {
+                font-size: 1.6rem;
+            }
             .hero-text-sticky {
                 padding-left: 0;
                 justify-content: center;
                 text-align: center;
-                padding-top: 80px;
+                padding-top: 110px; /* Safe Area Mobile */
             }
             .hero-text-sticky > div {
                 max-width: 90%;
@@ -273,13 +394,13 @@
     <!-- NAVBAR -->
     <nav class="fixed top-0 w-full z-50 h-20 flex items-center glass-nav translate-y-[-100%]" id="main-nav">
         <div class="max-w-7xl mx-auto px-6 w-full flex items-center justify-between">
-            <div class="flex items-center gap-3 cursor-pointer group">
-                <div class="w-10 h-10 bg-navy-800 text-white flex items-center justify-center rounded-sm transition-transform duration-500 group-hover:rotate-180 border border-white/10">
-                    <iconify-icon icon="ph:asterisk-bold" class="text-xl"></iconify-icon>
+            <div class="flex items-center gap-3 cursor-pointer group/brand">
+                <div class="w-10 h-10 bg-navy-800 text-white flex items-center justify-center rounded-sm transition-all duration-700 group-hover/brand:scale-110 group-hover/brand:rotate-3 group-hover/brand:shadow-[0_0_20px_rgba(22,199,132,0.3)] border border-white/10 animate-[brandingFloat_6s_ease-in-out_infinite]">
+                    <iconify-icon icon="ph:book-open-bold" class="text-xl"></iconify-icon>
                 </div>
-                <div class="flex flex-col">
-                    <span class="font-display font-bold tracking-[0.2em] text-sm text-white">BÍBLIA APROVA</span>
-                    <span class="font-mono text-[9px] text-jungle-400 tracking-widest uppercase">Estude a Bíblia aqui</span>
+                <div class="flex flex-col transition-transform duration-500 group-hover/brand:translate-x-1">
+                    <span class="font-display font-bold tracking-[0.2em] text-sm text-white group-hover/brand:text-[#16C784] transition-colors">BÍBLIA APROVA</span>
+                    <span class="font-mono text-[9px] text-[#16C784]/80 tracking-widest uppercase group-hover/brand:text-white transition-colors">Estude a Bíblia aqui</span>
                 </div>
             </div>
             
@@ -289,9 +410,6 @@
                 <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Estudos</a>
             </div>
 
-            <button class="hidden md:block beam-button px-6 py-2.5 text-[10px] font-bold font-mono uppercase tracking-[0.2em] rounded-sm">
-                Acessar Portal
-            </button>
         </div>
     </nav>
 
@@ -301,36 +419,37 @@
         <div class="glow-sphere top-[-10%] right-[-10%] animate-pulse-glow"></div>
         <div class="glow-sphere bottom-[-10%] left-[-10%] animate-pulse-glow" style="animation-delay: -2s;"></div>
         <video id="hero-video" preload="auto" playsinline muted loop>
-            <source src="raw_files/Ai_bot_holding_bible_waving_delpmaspu_.mp4" type="video/mp4">
+            <source src="Ai_bot_holding_bible_waving_delpmaspu_.mp4" type="video/mp4">
         </video>
     </div>
 
     <!-- CONTENT -->
     <section class="hero-content">
         <div class="hero-text-sticky">
-            <div id="hero-group-container">
-                <div class="flex items-center gap-4 opacity-0" id="hero-tag">
-                    <div class="h-px w-8 bg-jungle-500"></div>
-                    <span class="font-mono text-[9px] font-bold uppercase tracking-[0.3em] text-jungle-400">01 // Projeto Educacional</span>
+            <!-- LEFT SIDE: Title removed as requested -->
+            <div class="hero-side-left">
+            </div>
+
+            <!-- Welcome Message: Premium Minimalist -->
+            <div class="welcome-block" id="welcome-message">
+                <div class="text-reveal-wrapper">
+                    <span class="text-reveal-content welcome-title-line">
+                        <span class="line-navy">Seja</span>
+                        <span class="line-green">bem-vindo</span>
+                    </span>
                 </div>
-                
-                <h1 class="font-display text-white uppercase hero-title glow-on-hover" id="hero-title">
-                    Bíblia Aprova
-                </h1>
-                
-                <p class="font-sans text-gray-300 font-light leading-relaxed hero-desc" id="hero-desc">
-                    Comece seu Estudo Bíblico de forma gratuita
-                </p>
-                
+            </div>
+
+            <!-- RIGHT SIDE: Buttons & Tag -->
+            <div class="hero-side-right">
                 <div class="flex items-center gap-4 opacity-0 hero-btns" id="hero-btns">
-                    <button class="beam-button rounded-sm flex items-center gap-3 group">
+                    <button class="beam-button flex items-center gap-3 group">
                         Começar um estudo
                         <iconify-icon icon="ph:arrow-right-bold" width="14" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
                     </button>
-                    <button class="beam-button-outline rounded-sm">
-                        Conhecer plataforma
-                    </button>
                 </div>
+
+                <!-- Tag removed as requested -->
             </div>
         </div>
 
@@ -387,39 +506,59 @@
         }
 
         function initAnimations() {
-            // 1. Scroll-driven Video Animation
-            // We use a proxy object to handle discrete frame updates for better performance
-            const videoObj = { currentTime: 0 };
-            
-            gsap.to(videoObj, {
-                currentTime: video.duration || 5,
-                scrollTrigger: {
-                    trigger: ".hero-content",
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: 1.5, // High scrub value for maximum fluidity
-                },
-                onUpdate: () => {
-                    video.currentTime = videoObj.currentTime;
-                }
+            // 1. Hover-driven Video Interaction
+            // Using document to ensure interaction works even with overlays
+            document.addEventListener('mouseenter', () => {
+                video.play().catch(error => console.log("Video play interrupted:", error));
             });
+
+            document.addEventListener('mouseleave', () => {
+                video.pause();
+            });
+
+            // Initial play if mouse is already over the document
+            if (document.hasFocus()) {
+                video.play().catch(() => {});
+            }
+
+            // Ensure video loops naturally
+            video.loop = true;
 
             // 2. Entrance & Scroll Blur Animations
             const tl = gsap.timeline();
 
-            // Set Initial states for staggered animation
-            gsap.set("#hero-tag", { x: -20, opacity: 0 });
-            gsap.set("#hero-title", { filter: "blur(10px)", opacity: 0, y: 20 });
-            gsap.set("#hero-desc", { x: -20, opacity: 0 });
+            // Set Initial states for staggered animation (Linear Reveal)
+            gsap.set(".welcome-title-line", { y: "100%", opacity: 0 });
             gsap.set("#hero-btns", { y: 20, opacity: 0 });
+            gsap.set("#scroll-indicator", { opacity: 0 });
 
-            // Initial Entrance Animation Path
+            // Initial Entrance Animation Path (Welcome Message removed to sync with video)
             tl.to("#main-nav", { y: 0, duration: 1.2, ease: "power4.out" })
-              .to("#hero-tag", { x: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=0.8")
-              .to("#hero-title", { filter: "blur(0px)", opacity: 1, y: 0, duration: 1.5, ease: "power4.out" }, "-=1.2")
-              .to("#hero-desc", { x: 0, opacity: 0.7, duration: 1.2, ease: "power4.out" }, "-=1.2")
-              .to("#hero-btns", { y: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=1")
+              .to("#hero-btns", { y: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=0.6")
               .to("#scroll-indicator", { opacity: 1, duration: 1 }, "-=0.5");
+
+            // Cinematic Timing: Sync Welcome Message with Video
+            let welcomeAnimated = false;
+            video.addEventListener('timeupdate', () => {
+                if (video.currentTime >= 0.6 && !welcomeAnimated) {
+                    welcomeAnimated = true;
+                    // Blur -> Fade -> Glide Up
+                    gsap.fromTo(".text-reveal-content", 
+                        { 
+                            opacity: 0, 
+                            filter: "blur(12px)", 
+                            y: 20 
+                        },
+                        { 
+                            opacity: 1, 
+                            filter: "blur(0px)", 
+                            y: 0, 
+                            duration: 1.2, 
+                            ease: "expo.out" 
+                        }
+                    );
+                }
+            });
 
             // Scroll-driven Blur & Fade (In/Out)
             const scrollTl = gsap.timeline({
@@ -432,7 +571,7 @@
             });
 
             // Parallax element
-            gsap.to("#hero-group-container", {
+            gsap.to("#welcome-message, #hero-btns", {
                 scrollTrigger: {
                     trigger: ".hero-content",
                     start: "top top",
@@ -444,8 +583,8 @@
             });
 
             scrollTl
-                .to("#hero-group-container", { filter: "blur(0px)", opacity: 1, duration: 1 })
-                .to("#hero-group-container", { filter: "blur(15px)", opacity: 0, scale: 0.95, y: -40, duration: 1 });
+                .to(".text-reveal-content", { y: "110%", opacity: 0, stagger: 0.1, duration: 1 }, 0)
+                .to("#welcome-message", { filter: "blur(15px)", opacity: 0, scale: 0.95, y: -40, duration: 1 });
 
             // 3. Navbar Scroll Effect
             ScrollTrigger.create({
@@ -455,17 +594,18 @@
             });
         }
 
-        // Parallel movement for text (parallax)
-        gsap.to(".hero-text-sticky > div", {
-            scrollTrigger: {
-                trigger: ".hero-content",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: 1,
-            },
-            y: -100,
-            ease: "none"
-        });
+            // Parallel movement for text (parallax)
+            gsap.to(".hero-text-sticky > div", {
+                scrollTrigger: {
+                    trigger: ".hero-content",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1,
+                },
+                y: -100,
+                ease: "none",
+                stagger: 0.1 // Slight offset for more dynamic feel
+            });
 
     </script>
 </body>
