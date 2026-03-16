@@ -77,8 +77,8 @@
         }
 
         body {
-            background-color: #000;
-            color: #FFFFFF;
+            background-color: #FAFAFA;
+            color: #0F172A;
             overflow-x: hidden;
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
@@ -117,16 +117,16 @@
             overflow: hidden;
         }
 
-        /* Glass Navbar */
+        /* Glass Navbar - Light Theme */
         .glass-nav {
-            background: rgba(11, 31, 59, 0.85); /* Strengthened for higher contrast */
+            background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
             transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
         }
         .glass-nav.scrolled {
-            background: rgba(11, 31, 59, 0.7); /* Translucent Blue for blur visibility */
+            background: rgba(255, 255, 255, 0.9);
             height: 70px;
         }
 
@@ -169,14 +169,13 @@
             z-index: 1;
         }
 
-        /* Content Overlay */
         .hero-content {
             position: relative;
-            z-index: 10;
-            min-height: 400vh; /* Increased for more scroll space */
+            z-index: 20; /* Increased to stay above #essence during parallax */
+            min-height: 100vh; /* Reduced to ensure sections are independent */
         }
         .hero-text-sticky {
-            position: sticky;
+            position: relative; /* Changed from sticky to relative for independence */
             top: 0;
             height: 100vh;
             display: flex;
@@ -199,6 +198,7 @@
         }
         .hero-side-right {
             align-items: flex-end;
+            color: #FFFFFF; /* Buttons area stays white text */
         }
 
         .hero-title {
@@ -294,6 +294,78 @@
             transform: scale(1.2);
         }
 
+        /* Second Fold Specific Styles - REDESIGNED FOR WHITE THEME */
+        #essence {
+            background-color: #FAFAFA;
+            color: #0F172A;
+            transition: background-color 0.5s ease;
+        }
+
+        .bg-grid-white-essence {
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .section-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            color: #059669; /* Jungle Green as per design system */
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .section-tag::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: #059669;
+            opacity: 0.3;
+        }
+
+        .headline-large {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            color: #0F172A; /* Deep Navy text */
+        }
+        .headline-stroke {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(15, 23, 42, 0.2);
+            transition: -webkit-text-stroke 0.5s ease, color 0.5s ease;
+        }
+
+        /* Interactive Text Box - Premium Light Version */
+        /* Removed old complex card styles as they were replaced with direct tailwind utility classes for the new design */
+
+
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            /* Blur removed as requested */
+        }
+
+        .reveal-card-solid {
+            transform: translateY(30px);
+            /* Solid starting state: 100% opacity, no blur */
+            opacity: 1;
+        }
+        
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            /* Blur removed as requested */
+        }
+
         /* SplitType Animations */
         .line-wrapper {
             overflow: hidden;
@@ -320,7 +392,7 @@
         .text-reveal-content {
             transform: translateY(110%);
             opacity: 0;
-            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+            /* GSAP handles transition */
             display: block;
         }
         .reveal-active .text-reveal-content {
@@ -399,12 +471,12 @@
                     <iconify-icon icon="ph:book-open-bold" class="text-xl"></iconify-icon>
                 </div>
                 <div class="flex flex-col transition-transform duration-500 group-hover/brand:translate-x-1">
-                    <span class="font-display font-bold tracking-[0.2em] text-sm text-white group-hover/brand:text-[#16C784] transition-colors">BÍBLIA APROVA</span>
-                    <span class="font-mono text-[9px] text-[#16C784]/80 tracking-widest uppercase group-hover/brand:text-white transition-colors">Estude a Bíblia aqui</span>
+                    <span class="font-display font-bold tracking-[0.2em] text-sm text-navy-800 group-hover/brand:text-[#059669] transition-colors">BÍBLIA APROVA</span>
+                    <span class="font-mono text-[9px] text-[#059669]/80 tracking-widest uppercase group-hover/brand:text-navy-900 transition-colors">Estude a Bíblia aqui</span>
                 </div>
             </div>
             
-            <div class="hidden md:flex items-center gap-8 font-mono text-[11px] font-medium tracking-[0.15em] uppercase text-gray-300">
+            <div class="hidden md:flex items-center gap-8 font-mono text-[11px] font-medium tracking-[0.15em] uppercase text-navy-600">
                 <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Início</a>
                 <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Sobre</a>
                 <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Estudos</a>
@@ -458,6 +530,57 @@
             <span class="font-mono text-[9px] uppercase tracking-[0.3em] text-jungle-400">Scroll para explorar</span>
             <div class="w-5 h-9 border border-white/20 rounded-full flex justify-center p-1.5 overflow-hidden">
                 <div class="w-1 h-2 bg-jungle-500 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECOND FOLD - REVISED FOR LIGHT THEME -->
+    <section id="essence" class="relative z-10 py-32 px-6 overflow-hidden bg-[#FFFFFF]" style="background-color: #FFFFFF !important;">
+        <div class="bg-grid-white-essence opacity-40"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            
+            <!-- Header Group -->
+            <div class="mb-28 flex flex-col">
+                <div class="section-tag reveal-up mb-12 self-start opacity-70">
+                    01 // INÍCIO
+                </div>
+                
+                <div class="max-w-4xl mx-auto text-center w-full">
+                    <h2 class="font-sans font-normal text-[2.2rem] md:text-[3rem] lg:text-[3.5rem] text-[#0B1F3A] leading-[1.25] tracking-tight reveal-up transition-all duration-700 hover:scale-[1.01] hover:text-[#0B1F3A]/90 cursor-default">
+                        Estude a Bíblia com <span class="text-transparent" style="-webkit-text-stroke: 1px rgba(11, 31, 58, 0.65);">clareza</span>,<br>
+                        profundidade e fundamento<br>
+                        nas Escrituras
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Content Grid Portfolio-style -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Left Column text -->
+                <div class="lg:col-span-1 flex flex-col justify-center p-8 reveal-left border-l border-[#E2E8F0] ml-4 md:ml-0 md:pl-8">
+                    <p class="font-sans text-[#718096] text-[0.95rem] md:text-[1rem] leading-[1.8] opacity-60 font-normal">
+                        O estudo foi organizado em uma sequência progressiva que permite desenvolver entendimento de forma gradual, conectando diferentes partes da Bíblia e ampliando a compreensão de seus princípios.
+                    </p>
+                </div>
+
+                <!-- Interactive Text Box Icon Card -->
+                <div class="lg:col-span-2 bg-[#FFFFFF] border border-[#E2E8F0] p-10 md:p-12 rounded-[24px] shadow-[0_4px_24px_rgba(15,23,42,0.03)] transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] group reveal-card-solid" id="interactive-card">
+                    <div class="w-14 h-14 bg-[#0F172A] text-white flex items-center justify-center rounded-xl mb-8 transition-transform duration-500 group-hover:bg-[#059669] group-hover:scale-110 group-hover:rotate-3 shadow-[0_4px_12px_rgba(15,23,42,0.15)] group-hover:shadow-[0_8px_20px_rgba(5,150,105,0.3)]">
+                        <!-- Same Icon as Navbar branding -->
+                        <iconify-icon icon="ph:book-open-bold" class="text-2xl"></iconify-icon>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <p class="font-sans text-[#0F172A] text-[1.15rem] md:text-[1.25rem] font-medium leading-[1.6] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 transform origin-left cursor-default inline-block w-full">
+                            "O Bíblia Aprova é um projeto educacional voltado ao estudo das Escrituras, desenvolvido para ajudar pessoas a compreender a Bíblia de maneira clara, organizada e acessível.
+                        </p>
+                        <p class="font-sans text-[#0F172A] text-[1.15rem] md:text-[1.25rem] font-medium leading-[1.6] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 transform origin-left cursor-default inline-block w-full">
+                            O projeto reúne os principais temas da Bíblia, conduzindo o estudante por passagens e conceitos que revelam, de maneira conectada, a mensagem central das Escrituras."
+                        </p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -528,63 +651,44 @@
             const tl = gsap.timeline();
 
             // Set Initial states for staggered animation (Linear Reveal)
-            gsap.set(".welcome-title-line", { y: "100%", opacity: 0 });
+            gsap.set(".welcome-title-line", { y: 0, opacity: 1 }); // Removed conflict, handled by GSAP fromTo directly
             gsap.set("#hero-btns", { y: 20, opacity: 0 });
             gsap.set("#scroll-indicator", { opacity: 0 });
 
-            // Initial Entrance Animation Path (Welcome Message removed to sync with video)
+            // Initial Entrance Animation Path (Welcome Message included unconditionally)
             tl.to("#main-nav", { y: 0, duration: 1.2, ease: "power4.out" })
-              .to("#hero-btns", { y: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=0.6")
+              .fromTo(".text-reveal-content", 
+                  { opacity: 0, filter: "blur(12px)", y: 20 },
+                  { opacity: 1, filter: "blur(0px)", y: 0, duration: 1.2, ease: "expo.out" }, "-=0.8")
+              .to("#hero-btns", { y: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=0.8")
               .to("#scroll-indicator", { opacity: 1, duration: 1 }, "-=0.5");
-
-            // Cinematic Timing: Sync Welcome Message with Video
-            let welcomeAnimated = false;
-            video.addEventListener('timeupdate', () => {
-                if (video.currentTime >= 0.6 && !welcomeAnimated) {
-                    welcomeAnimated = true;
-                    // Blur -> Fade -> Glide Up
-                    gsap.fromTo(".text-reveal-content", 
-                        { 
-                            opacity: 0, 
-                            filter: "blur(12px)", 
-                            y: 20 
-                        },
-                        { 
-                            opacity: 1, 
-                            filter: "blur(0px)", 
-                            y: 0, 
-                            duration: 1.2, 
-                            ease: "expo.out" 
-                        }
-                    );
-                }
-            });
 
             // Scroll-driven Blur & Fade (In/Out)
             const scrollTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: ".hero-content",
                     start: "10% top",
-                    end: "90% top",
+                    end: "bottom top",
                     scrub: 1,
                 }
             });
 
-            // Parallax element
+            // Parallax element - moves UP slightly faster to avoid overlap with second fold
             gsap.to("#welcome-message, #hero-btns", {
                 scrollTrigger: {
                     trigger: ".hero-content",
                     start: "top top",
-                    end: "bottom bottom",
+                    end: "bottom top",
                     scrub: 1,
                 },
-                y: -50, // Subtle parallax
+                y: -100, // Move UP to escape the second fold
                 ease: "none"
             });
 
+            // Gentle fade out much later in the scroll
             scrollTl
-                .to(".text-reveal-content", { y: "110%", opacity: 0, stagger: 0.1, duration: 1 }, 0)
-                .to("#welcome-message", { filter: "blur(15px)", opacity: 0, scale: 0.95, y: -40, duration: 1 });
+                .to(".text-reveal-content", { y: "20%", opacity: 0, stagger: 0.1, duration: 1 }, 0)
+                .to("#welcome-message", { filter: "blur(5px)", opacity: 0, scale: 0.95, duration: 1 }, 0);
 
             // 3. Navbar Scroll Effect
             ScrollTrigger.create({
@@ -592,7 +696,84 @@
                 onEnter: () => document.getElementById('main-nav').classList.add('scrolled'),
                 onLeaveBack: () => document.getElementById('main-nav').classList.remove('scrolled'),
             });
-        }
+
+            // 4. Second Fold Animations
+            const revealItems = document.querySelectorAll('.reveal-up, .reveal-left');
+            
+            revealItems.forEach((item, index) => {
+                const isLeft = item.classList.contains('reveal-left');
+                gsap.to(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 95%", // Earlier trigger so it's evident immediately
+                        toggleActions: "play none none reverse",
+                    },
+                    opacity: 1,
+                    y: 0,
+                    x: 0,
+                    duration: 0.8, // Faster animation
+                    ease: "power3.out", // Snappier ease
+                    delay: index * 0.08 // Tighter stagger
+                });
+            });
+
+            // Solid Card Animation (No fade, no blur, just slide up)
+            gsap.to('.reveal-card-solid', {
+                scrollTrigger: {
+                    trigger: '.reveal-card-solid',
+                    start: "top 95%",
+                    toggleActions: "play none none reverse",
+                },
+                y: 0,
+                duration: 0.8,
+                ease: "power3.out"
+            });
+
+            // Headline Stroke Reveal (Parallax)
+            gsap.to(".headline-stroke", {
+                scrollTrigger: {
+                    trigger: "#essence",
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    scrub: 1,
+                },
+                webkitTextStroke: "1px rgba(15, 23, 42, 0.6)",
+                duration: 1
+            });
+
+            // 5. Interactive Card Mouse Movement
+            const card = document.getElementById('interactive-card');
+            
+            if (card) {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    // Update mouse position variables for CSS flashlight effect
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                    
+                    const xPercent = (x / rect.width - 0.5) * 20; // Max 20deg
+                    const yPercent = (y / rect.height - 0.5) * -20;
+                    
+                    gsap.to(card, {
+                        rotateX: yPercent,
+                        rotateY: xPercent,
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        rotateX: 0,
+                        rotateY: 0,
+                        duration: 0.8,
+                        ease: "elastic.out(1, 0.3)"
+                    });
+                });
+            }
 
             // Parallel movement for text (parallax)
             gsap.to(".hero-text-sticky > div", {
@@ -606,7 +787,7 @@
                 ease: "none",
                 stagger: 0.1 // Slight offset for more dynamic feel
             });
-
+        }
     </script>
 </body>
 </html>
