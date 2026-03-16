@@ -380,7 +380,7 @@
             flex-direction: row; /* Horizontal line guaranteed */
             gap: 0.8rem;
             align-items: center;
-            z-index: 30;
+            z-index: 50;
             pointer-events: none;
             white-space: nowrap;
         }
@@ -582,6 +582,52 @@
                 </div>
 
             </div>
+
+            <!-- Final Strip of Second Fold (Method Blocks) -->
+            <div class="mt-28 md:mt-32 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative z-10 w-full pb-10">
+                
+                <!-- Block 1 -->
+                <div class="method-block opacity-0 bg-white border border-[#E2E8F0] p-10 lg:p-12 rounded-[24px] shadow-[0_4px_20px_rgba(15,23,42,0.02)] transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] group flex flex-col items-start gap-6 cursor-default">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0B1F3A] transition-all duration-500 group-hover:bg-[#0B1F3A] group-hover:text-white group-hover:border-[#0B1F3A] group-hover:shadow-[0_8px_20px_rgba(11,31,58,0.15)] overflow-hidden">
+                        <iconify-icon icon="ph:book-open-text-duotone" class="text-[28px] transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.15] group-hover:-rotate-6"></iconify-icon>
+                    </div>
+                    <div class="space-y-4 w-full">
+                        <h3 class="font-sans font-bold text-[#0B1F3A] text-[1.25rem] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">Leia a Bíblia diretamente</h3>
+                        <p class="font-sans text-[#4A5568] text-[0.95rem] md:text-[1rem] leading-[1.75] opacity-90 transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">
+                            Os estudos conduzem o aluno aos textos bíblicos como base principal do aprendizado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Block 2 -->
+                <div class="method-block opacity-0 bg-white border border-[#E2E8F0] p-10 lg:p-12 rounded-[24px] shadow-[0_4px_20px_rgba(15,23,42,0.02)] transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] group flex flex-col items-start gap-6 cursor-default">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0B1F3A] transition-all duration-500 group-hover:bg-[#0B1F3A] group-hover:text-white group-hover:border-[#0B1F3A] group-hover:shadow-[0_8px_20px_rgba(11,31,58,0.15)] relative">
+                        <!-- Light/glow effect -->
+                        <div class="absolute inset-0 bg-white/20 blur-[6px] rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 mix-blend-overlay pointer-events-none"></div>
+                        <iconify-icon icon="ph:lightbulb-duotone" class="text-[28px] relative z-10 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.12]"></iconify-icon>
+                    </div>
+                    <div class="space-y-4 w-full">
+                        <h3 class="font-sans font-bold text-[#0B1F3A] text-[1.25rem] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">Reflita com clareza</h3>
+                        <p class="font-sans text-[#4A5568] text-[0.95rem] md:text-[1rem] leading-[1.75] opacity-90 transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">
+                            Cada lição propõe perguntas e direcionamentos que ajudam na compreensão da mensagem.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Block 3 -->
+                <div class="method-block opacity-0 bg-white border border-[#E2E8F0] p-10 lg:p-12 rounded-[24px] shadow-[0_4px_20px_rgba(15,23,42,0.02)] transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] group flex flex-col items-start gap-6 cursor-default">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0B1F3A] transition-all duration-500 group-hover:bg-[#0B1F3A] group-hover:text-white group-hover:border-[#0B1F3A] group-hover:shadow-[0_8px_20px_rgba(11,31,58,0.15)] overflow-hidden">
+                        <iconify-icon icon="ph:trend-up-duotone" class="text-[28px] transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-[1.12]"></iconify-icon>
+                    </div>
+                    <div class="space-y-4 w-full">
+                        <h3 class="font-sans font-bold text-[#0B1F3A] text-[1.25rem] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">Avance de forma progressiva</h3>
+                        <p class="font-sans text-[#4A5568] text-[0.95rem] md:text-[1rem] leading-[1.75] opacity-90 transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">
+                            Os temas são organizados em uma sequência estruturada, facilitando o crescimento espiritual e bíblico.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
@@ -775,18 +821,27 @@
                 });
             }
 
-            // Parallel movement for text (parallax)
-            gsap.to(".hero-text-sticky > div", {
-                scrollTrigger: {
-                    trigger: ".hero-content",
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: 1,
-                },
-                y: -100,
-                ease: "none",
-                stagger: 0.1 // Slight offset for more dynamic feel
-            });
+            // Avoid double GSAP tweening on same element to fix overlap/hiding completely
+
+            // 6. Method Blocks Animations (Faixa Final)
+            const methodBlocks = document.querySelectorAll('.method-block');
+            if (methodBlocks.length > 0) {
+                gsap.fromTo(methodBlocks, 
+                    { y: 50, opacity: 0 },
+                    {
+                        scrollTrigger: {
+                            trigger: methodBlocks[0],
+                            start: "top 85%",
+                            toggleActions: "play none none reverse"
+                        },
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.9,
+                        ease: "power3.out",
+                        stagger: 0.15
+                    }
+                );
+            }
         }
     </script>
 </body>
