@@ -374,6 +374,19 @@
             /* Blur removed as requested */
         }
 
+        .method-block, .reveal-up-sobre, .reveal-up-glow {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .reveal-left-sobre {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+        .reveal-left-glow {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+
         /* SplitType Animations */
         .line-wrapper {
             overflow: hidden;
@@ -549,7 +562,7 @@
         <div class="glow-sphere top-[-10%] right-[-10%] animate-pulse-glow"></div>
         <div class="glow-sphere bottom-[-10%] left-[-10%] animate-pulse-glow" style="animation-delay: -2s;"></div>
         <video id="hero-video" preload="auto" playsinline muted loop>
-            <source src="Ai_bot_holding_bible_waving_delpmaspu_.mp4" type="video/mp4">
+            <source src="assets/videos/Ai_bot_holding_bible_waving_delpmaspu_.mp4" type="video/mp4">
         </video>
     </div>
 
@@ -694,7 +707,7 @@
         <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
             <video preload="none" playsinline muted loop autoplay class="absolute inset-0 w-full h-full object-cover opacity-30 object-[center_35%] scale-105" style="filter: brightness(0.6) contrast(1.2);">
                 <!-- Assuming the global video is Ai_bot_holding_bible_waving_delpmaspu_.mp4, reusing it -->
-                <source src="Ai_bot_holding_bible_waving_delpmaspu_.mp4" type="video/mp4">
+                <source src="assets/videos/Ai_bot_holding_bible_waving_delpmaspu_.mp4" type="video/mp4">
             </video>
             <!-- Overlay to ensure text readability -->
             <div class="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120] opacity-90"></div>
@@ -933,8 +946,7 @@
             // 6. Method Blocks Animations (Faixa Final)
             const methodBlocks = document.querySelectorAll('.method-block');
             if (methodBlocks.length > 0) {
-                gsap.fromTo(methodBlocks, 
-                    { y: 50, opacity: 0 },
+                gsap.to(methodBlocks, 
                     {
                         scrollTrigger: {
                             trigger: methodBlocks[0],
@@ -955,8 +967,7 @@
             const sobreRevealLeft = document.querySelectorAll('.reveal-left-sobre');
 
             if(sobreRevealUp.length > 0) {
-                gsap.fromTo(sobreRevealUp, 
-                    { y: 60, opacity: 0 },
+                gsap.to(sobreRevealUp, 
                     {
                         scrollTrigger: {
                             trigger: "#sobre",
@@ -973,8 +984,7 @@
             }
 
             if(sobreRevealLeft.length > 0) {
-                gsap.fromTo(sobreRevealLeft,
-                    { x: -60, opacity: 0 },
+                gsap.to(sobreRevealLeft,
                     {
                         scrollTrigger: {
                             trigger: ".reveal-left-sobre",
@@ -994,8 +1004,7 @@
             const glowRevealLeft = document.querySelectorAll('.reveal-left-glow');
 
             if(glowRevealUp.length > 0) {
-                gsap.fromTo(glowRevealUp, 
-                    { y: 40, opacity: 0 },
+                gsap.to(glowRevealUp, 
                     {
                         scrollTrigger: {
                             trigger: "#estudos",
@@ -1012,8 +1021,7 @@
             }
 
             if(glowRevealLeft.length > 0) {
-                gsap.fromTo(glowRevealLeft,
-                    { x: 50, opacity: 0 }, // sliding from right to left
+                gsap.to(glowRevealLeft,
                     {
                         scrollTrigger: {
                             trigger: ".reveal-left-glow",
