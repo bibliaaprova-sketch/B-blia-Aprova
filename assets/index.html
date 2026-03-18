@@ -124,6 +124,8 @@
             -webkit-backdrop-filter: blur(24px);
             border-bottom: 1px solid rgba(15, 23, 42, 0.08);
             transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            will-change: transform, backdrop-filter;
+            transform: translateZ(0);
         }
         .glass-nav.scrolled {
             background: rgba(255, 255, 255, 0.9);
@@ -160,18 +162,19 @@
         /* Background Glows */
         .glow-sphere {
             position: absolute;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.04) 40%, transparent 70%);
             border-radius: 50%;
-            filter: blur(80px);
             pointer-events: none;
             z-index: 1;
+            transform: translateZ(0);
+            will-change: transform, opacity;
         }
 
         .hero-content {
             position: relative;
-            z-index: 20; /* Increased to stay above #essence during parallax */
+            z-index: 40; /* Increased to 40 to ensure it always creates a stacking context above #essence */
             min-height: 100vh; /* Reduced to ensure sections are independent */
         }
         .hero-text-sticky {
@@ -348,6 +351,11 @@
 
 
 
+        .reveal-up, .reveal-left, .reveal-card-solid, .reveal-up-sobre, .reveal-left-sobre, .reveal-up-glow, .reveal-left-glow, .welcome-block, .method-block {
+            will-change: transform, opacity;
+            transform: translateZ(0);
+        }
+
         .reveal-up {
             opacity: 0;
             transform: translateY(30px);
@@ -380,7 +388,7 @@
             flex-direction: row; /* Horizontal line guaranteed */
             gap: 0.8rem;
             align-items: center;
-            z-index: 50;
+            z-index: 100; /* Super enforced to overlap fold 2 bg */
             pointer-events: none;
             white-space: nowrap;
         }
@@ -456,17 +464,67 @@
                 justify-content: center;
             }
         }
-    </style>
-</head>
-<body class="selection:bg-jungle-500 selection:text-white">
 
-    <!-- Ambient Base -->
+        /* Fourth Fold - Glow Effect from Gemini Template */
+        .flashlight-card-premium {
+            position: relative;
+            background: rgba(11, 31, 58, 0.4); /* Dark Navy Glass */
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .flashlight-card-premium::before {
+            content: "";
+            position: absolute;
+            inset: 0px;
+            background: radial-gradient(
+                900px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+                rgba(16, 185, 129, 0.15), /* Jungle Green subtle glow */
+                transparent 40%
+            );
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Inner outline shimmer on hover */
+        .flashlight-card-premium::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: radial-gradient(
+                600px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+                rgba(255, 255, 255, 0.4),
+                transparent 40%
+            );
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .flashlight-card-premium:hover::before,
+        .flashlight-card-premium:hover::after {
+            opacity: 1;
+        }
+    </style>
+<body id="inicio" class="selection:bg-jungle-500 selection:text-white">
     <div class="ambient-noise"></div>
 
     <!-- NAVBAR -->
     <nav class="fixed top-0 w-full z-50 h-20 flex items-center glass-nav translate-y-[-100%]" id="main-nav">
         <div class="max-w-7xl mx-auto px-6 w-full flex items-center justify-between">
-            <div class="flex items-center gap-3 cursor-pointer group/brand">
+            <a href="https://wa.me/message/GNEJWF5DS2VHF1" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 cursor-pointer group/brand">
                 <div class="w-10 h-10 bg-navy-800 text-white flex items-center justify-center rounded-sm transition-all duration-700 group-hover/brand:scale-110 group-hover/brand:rotate-3 group-hover/brand:shadow-[0_0_20px_rgba(22,199,132,0.3)] border border-white/10 animate-[brandingFloat_6s_ease-in-out_infinite]">
                     <iconify-icon icon="ph:book-open-bold" class="text-xl"></iconify-icon>
                 </div>
@@ -474,12 +532,12 @@
                     <span class="font-display font-bold tracking-[0.2em] text-sm text-navy-800 group-hover/brand:text-[#059669] transition-colors">BÍBLIA APROVA</span>
                     <span class="font-mono text-[9px] text-[#059669]/80 tracking-widest uppercase group-hover/brand:text-navy-900 transition-colors">Estude a Bíblia aqui</span>
                 </div>
-            </div>
+            </a>
             
             <div class="hidden md:flex items-center gap-8 font-mono text-[11px] font-medium tracking-[0.15em] uppercase text-navy-600">
-                <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Início</a>
-                <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Sobre</a>
-                <a href="#" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Estudos</a>
+                <a href="#inicio" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Início</a>
+                <a href="#sobre" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Sobre</a>
+                <a href="#estudos" class="hover:text-jungle-400 transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-px after:bg-jungle-500 hover:after:w-full after:transition-all">Estudos</a>
             </div>
 
         </div>
@@ -515,10 +573,10 @@
             <!-- RIGHT SIDE: Buttons & Tag -->
             <div class="hero-side-right">
                 <div class="flex items-center gap-4 opacity-0 hero-btns" id="hero-btns">
-                    <button class="beam-button flex items-center gap-3 group">
-                        Começar um estudo
-                        <iconify-icon icon="ph:arrow-right-bold" width="14" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
-                    </button>
+                    <a href="https://wa.me/message/GNEJWF5DS2VHF1" target="_blank" rel="noopener noreferrer" class="bg-[#0B1320] text-white hover:bg-[#1A2639] transition-colors duration-300 font-mono text-[0.85rem] tracking-[0.15em] uppercase font-bold px-10 py-[18px] rounded-full flex items-center justify-center gap-4 group shadow-[0_8px_20px_rgba(11,19,32,0.4)]">
+                        COMEÇAR UM ESTUDO
+                        <iconify-icon icon="ph:arrow-right" class="text-lg group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </a>
                 </div>
 
                 <!-- Tag removed as requested -->
@@ -535,12 +593,12 @@
     </section>
 
     <!-- SECOND FOLD - REVISED FOR LIGHT THEME -->
-    <section id="essence" class="relative z-10 py-32 px-6 overflow-hidden bg-[#FFFFFF]" style="background-color: #FFFFFF !important;">
+    <section id="essence" class="relative z-[30] py-32 px-6 overflow-hidden bg-[#FFFFFF] min-h-[60vh] flex items-center" style="background-color: #FFFFFF !important;">
         <div class="bg-grid-white-essence opacity-40"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
+        <div class="max-w-7xl mx-auto relative z-[30] w-full">
             
             <!-- Header Group -->
-            <div class="mb-28 flex flex-col">
+            <div class="flex flex-col">
                 <div class="section-tag reveal-up mb-12 self-start opacity-70">
                     01 // INÍCIO
                 </div>
@@ -553,81 +611,154 @@
                     </h2>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Content Grid Portfolio-style -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- THIRD FOLD: SOBRE (ABOUT) -->
+    <section id="sobre" class="relative z-10 py-32 px-6 overflow-hidden bg-[#FAFAFA]" style="background-color: #FAFAFA !important;">
+        <!-- Subtle noise and glow for depth -->
+        <div class="absolute inset-0 z-0 pointer-events-none opacity-40 bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E')] mix-blend-overlay"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <!-- Header Group (Grid split based on reference image) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 mb-20 items-center">
                 
-                <!-- Left Column text -->
-                <div class="lg:col-span-1 flex flex-col justify-center p-8 reveal-left border-l border-[#E2E8F0] ml-4 md:ml-0 md:pl-8">
-                    <p class="font-sans text-[#718096] text-[0.95rem] md:text-[1rem] leading-[1.8] opacity-60 font-normal">
-                        O estudo foi organizado em uma sequência progressiva que permite desenvolver entendimento de forma gradual, conectando diferentes partes da Bíblia e ampliando a compreensão de seus princípios.
-                    </p>
-                </div>
-
-                <!-- Interactive Text Box Icon Card -->
-                <div class="lg:col-span-2 bg-[#FFFFFF] border border-[#E2E8F0] p-10 md:p-12 rounded-[24px] shadow-[0_4px_24px_rgba(15,23,42,0.03)] transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] group reveal-card-solid" id="interactive-card">
-                    <div class="w-14 h-14 bg-[#0F172A] text-white flex items-center justify-center rounded-xl mb-8 transition-transform duration-500 group-hover:bg-[#059669] group-hover:scale-110 group-hover:rotate-3 shadow-[0_4px_12px_rgba(15,23,42,0.15)] group-hover:shadow-[0_8px_20px_rgba(5,150,105,0.3)]">
-                        <!-- Same Icon as Navbar branding -->
-                        <iconify-icon icon="ph:book-open-bold" class="text-2xl"></iconify-icon>
+                <!-- Left Title Column -->
+                <div class="md:col-span-7 flex flex-col gap-6 reveal-up-sobre opacity-0">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white border border-[#E2E8F0] shadow-sm w-max mb-2">
+                        <div class="w-2 h-2 rounded-full bg-[#059669] animate-pulse"></div>
+                        <span class="font-sans text-[0.8rem] font-bold tracking-widest uppercase text-[#0B1F3A]">Sobre</span>
                     </div>
                     
-                    <div class="space-y-6">
-                        <p class="font-sans text-[#0F172A] text-[1.15rem] md:text-[1.25rem] font-medium leading-[1.6] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 transform origin-left cursor-default inline-block w-full">
-                            "O Bíblia Aprova é um projeto educacional voltado ao estudo das Escrituras, desenvolvido para ajudar pessoas a compreender a Bíblia de maneira clara, organizada e acessível.
-                        </p>
-                        <p class="font-sans text-[#0F172A] text-[1.15rem] md:text-[1.25rem] font-medium leading-[1.6] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 transform origin-left cursor-default inline-block w-full">
-                            O projeto reúne os principais temas da Bíblia, conduzindo o estudante por passagens e conceitos que revelam, de maneira conectada, a mensagem central das Escrituras."
-                        </p>
-                    </div>
+                    <h2 class="font-sans font-normal text-[2.5rem] md:text-[3.5rem] lg:text-[4rem] text-[#0B1F3A] leading-[1.1] tracking-tight">
+                        O que é <br class="hidden md:block"> <span class="text-[#059669] font-medium inline-block relative after:content-[''] after:absolute after:bottom-1 after:left-0 after:w-full after:h-2 after:bg-[#059669]/20 after:-z-10 px-1">o Bíblia Aprova?</span>
+                    </h2>
                 </div>
-
-            </div>
-
-            <!-- Final Strip of Second Fold (Method Blocks) -->
-            <div class="mt-28 md:mt-32 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative z-10 w-full pb-10">
                 
-                <!-- Block 1 -->
-                <div class="method-block opacity-0 bg-white border border-[#E2E8F0] p-10 lg:p-12 rounded-[24px] shadow-[0_4px_20px_rgba(15,23,42,0.02)] transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] group flex flex-col items-start gap-6 cursor-default">
-                    <div class="w-14 h-14 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0B1F3A] transition-all duration-500 group-hover:bg-[#0B1F3A] group-hover:text-white group-hover:border-[#0B1F3A] group-hover:shadow-[0_8px_20px_rgba(11,31,58,0.15)] overflow-hidden">
-                        <iconify-icon icon="ph:book-open-text-duotone" class="text-[28px] transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.15] group-hover:-rotate-6"></iconify-icon>
-                    </div>
-                    <div class="space-y-4 w-full">
-                        <h3 class="font-sans font-bold text-[#0B1F3A] text-[1.25rem] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">Leia a Bíblia diretamente</h3>
-                        <p class="font-sans text-[#4A5568] text-[0.95rem] md:text-[1rem] leading-[1.75] opacity-90 transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">
-                            Os estudos conduzem o aluno aos textos bíblicos como base principal do aprendizado.
+                <!-- Right Introductory Text Column -->
+                <div class="md:col-span-5 reveal-up-sobre opacity-0" style="transition-delay: 100ms;">
+                    <p class="font-sans text-[#4A5568] text-[1.1rem] md:text-[1.15rem] leading-[1.8] font-medium border-l-[3px] border-[#059669]/30 pl-6 h-full flex flex-col justify-center gap-4">
+                        <span>O Bíblia Aprova é um projeto educacional que oferece estudos bíblicos progressivos baseados diretamente nas Escrituras, com o objetivo de ajudar pessoas a compreender a Bíblia de forma clara, estruturada e reflexiva.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Content Grid: Cards below the unified header -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch mt-8 lg:mt-12">
+                
+                <!-- Left Text Column -->
+                <div class="lg:col-span-4 flex flex-col justify-center h-full reveal-up-sobre opacity-0">
+                    <div class="prose prose-lg max-w-none text-[#4A5568] font-sans leading-[1.8] pr-4">
+                        <p class="opacity-90 font-medium text-[1.1rem]">
+                            O projeto reúne os principais temas da Bíblia, conduzindo o estudante por passagens e conceitos que revelam, de maneira conectada, a mensagem central das Escrituras.
                         </p>
                     </div>
                 </div>
 
-                <!-- Block 2 -->
-                <div class="method-block opacity-0 bg-white border border-[#E2E8F0] p-10 lg:p-12 rounded-[24px] shadow-[0_4px_20px_rgba(15,23,42,0.02)] transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] group flex flex-col items-start gap-6 cursor-default">
-                    <div class="w-14 h-14 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0B1F3A] transition-all duration-500 group-hover:bg-[#0B1F3A] group-hover:text-white group-hover:border-[#0B1F3A] group-hover:shadow-[0_8px_20px_rgba(11,31,58,0.15)] relative">
-                        <!-- Light/glow effect -->
-                        <div class="absolute inset-0 bg-white/20 blur-[6px] rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 mix-blend-overlay pointer-events-none"></div>
-                        <iconify-icon icon="ph:lightbulb-duotone" class="text-[28px] relative z-10 transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.12]"></iconify-icon>
-                    </div>
-                    <div class="space-y-4 w-full">
-                        <h3 class="font-sans font-bold text-[#0B1F3A] text-[1.25rem] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">Reflita com clareza</h3>
-                        <p class="font-sans text-[#4A5568] text-[0.95rem] md:text-[1rem] leading-[1.75] opacity-90 transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">
-                            Cada lição propõe perguntas e direcionamentos que ajudam na compreensão da mensagem.
-                        </p>
+                <!-- Prominent Quote / Whatsapp Block (Moved to Right space to be 'em evidência') -->
+                <div class="lg:col-span-8 relative reveal-left-sobre opacity-0 bg-white p-10 md:p-14 rounded-[32px] border border-[#E2E8F0] shadow-[0_20px_60px_rgba(15,23,42,0.05)] overflow-hidden group h-full flex flex-col justify-between items-start">
+                    <!-- Decorative background element -->
+                    <div class="absolute -top-24 -right-24 w-80 h-80 bg-gradient-to-br from-[#059669]/10 to-transparent rounded-full blur-3xl pointer-events-none transition-transform duration-1000 group-hover:scale-150"></div>
+                    
+                    <iconify-icon icon="ph:quotes-duotone" class="text-[5rem] text-[#0B1F3A]/5 absolute top-6 left-8"></iconify-icon>
+                    
+                    <div class="relative z-10 w-full flex flex-col gap-10">
+                        <div>
+                            <h3 class="font-sans text-[#059669] text-[0.85rem] md:text-[0.95rem] font-bold tracking-widest uppercase mb-6">Para quem é esse estudo</h3>
+                            <p class="font-sans text-[#0B1F3A] text-[1.4rem] md:text-[1.7rem] leading-[1.4] tracking-tight font-medium">
+                                "O Bíblia Aprova foi pensado tanto para quem está começando a estudar a Bíblia quanto para quem deseja aprofundar seu conhecimento das Escrituras de forma organizada."
+                            </p>
+                        </div>
+                        
+                        <div class="border-t border-[#E2E8F0] pt-8 w-full mt-auto">
+                            <a href="https://wa.me/message/GNEJWF5DS2VHF1" target="_blank" rel="noopener noreferrer" class="flex flex-row items-center gap-5 group/wpp transition-all duration-300 cursor-pointer w-max">
+                                <div class="w-16 h-16 rounded-full bg-[#0B1F3A] flex items-center justify-center text-white shadow-[0_8px_20px_rgba(11,31,58,0.2)] transition-all duration-300 group-hover/wpp:bg-[#25D366] group-hover/wpp:scale-110 group-hover/wpp:shadow-[0_12px_30px_rgba(37,211,102,0.4)] relative">
+                                    <div class="absolute inset-0 rounded-full border-2 border-[#25D366] opacity-0 group-hover/wpp:animate-[ping_2s_infinite]"></div>
+                                    <iconify-icon icon="ph:whatsapp-logo-fill" class="text-3xl"></iconify-icon>
+                                </div>
+                                <div class="flex flex-col justify-center">
+                                    <p class="font-sans font-bold text-[#0B1F3A] text-[1.15rem] leading-tight mb-1 transition-colors duration-300 group-hover/wpp:text-[#25D366]">Começar estudo</p>
+                                    <p class="font-sans text-[#718096] text-[0.85rem] tracking-widest uppercase leading-none font-semibold">Chamar no Whatsapp</p>
+                                </div>
+                            </a>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
 
-                <!-- Block 3 -->
-                <div class="method-block opacity-0 bg-white border border-[#E2E8F0] p-10 lg:p-12 rounded-[24px] shadow-[0_4px_20px_rgba(15,23,42,0.02)] transition-all duration-500 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_20px_40px_rgba(15,23,42,0.06)] group flex flex-col items-start gap-6 cursor-default">
-                    <div class="w-14 h-14 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#0B1F3A] transition-all duration-500 group-hover:bg-[#0B1F3A] group-hover:text-white group-hover:border-[#0B1F3A] group-hover:shadow-[0_8px_20px_rgba(11,31,58,0.15)] overflow-hidden">
-                        <iconify-icon icon="ph:trend-up-duotone" class="text-[28px] transition-transform duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-[1.12]"></iconify-icon>
+    <!-- FOURTH FOLD: IMMERSION (VIDEO + GLOW CARDS) -->
+    <section id="estudos" class="relative z-10 py-32 md:py-48 px-6 overflow-hidden bg-[#0B1120] min-h-screen flex items-center">
+        <!-- Reusing the exact same video as background context (but absolutely positioned for this section) -->
+        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+            <video preload="none" playsinline muted loop autoplay class="absolute inset-0 w-full h-full object-cover opacity-30 object-[center_35%] scale-105" style="filter: brightness(0.6) contrast(1.2);">
+                <!-- Assuming the global video is Ai_bot_holding_bible_waving_delpmaspu_.mp4, reusing it -->
+                <source src="Ai_bot_holding_bible_waving_delpmaspu_.mp4" type="video/mp4">
+            </video>
+            <!-- Overlay to ensure text readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120] opacity-90"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0B1120] via-[#0B1120]/60 to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10 w-full flex flex-col md:flex-row items-center gap-16 lg:gap-24">
+            
+            <!-- Context Header (Left) -->
+            <div class="flex-1 w-full max-w-xl">
+                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm shadow-sm w-max mb-6 reveal-up-glow opacity-0">
+                    <iconify-icon icon="ph:sparkle-fill" class="text-[#10B981]"></iconify-icon>
+                    <span class="font-sans text-[0.8rem] font-bold tracking-widest uppercase text-white">Método Imersivo</span>
+                </div>
+
+                <h2 class="font-sans font-normal text-[2.5rem] md:text-[3.5rem] lg:text-[4rem] text-white leading-[1.1] tracking-tight mb-8 reveal-up-glow opacity-0" style="transition-delay: 100ms;">
+                    Estrutura dos <br>
+                    <span class="font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-[#10B981]">Estudos</span>
+                </h2>
+
+                <p class="font-sans text-white/70 text-[1.1rem] leading-[1.8] font-light mb-10 reveal-up-glow opacity-0" style="transition-delay: 200ms;">
+                    Os estudos do Bíblia Aprova são organizados em séries de lições que conduzem o estudante por diferentes temas presentes nas Escrituras, ajudando a compreender os ensinamentos dentro de um contexto mais amplo.<br><br>Ao longo das lições, os temas são abordados de maneira conectada, favorecendo a construção de um entendimento mais consistente da mensagem bíblica.
+                </p>
+            </div>
+
+            <!-- Topics Content (Right) -->
+            <div class="flex-1 w-full flex flex-col gap-6 lg:ml-10">
+                
+                <div class="flashlight-card-premium p-8 md:p-10 flex flex-col gap-8 group reveal-left-glow opacity-0 cursor-default" onmousemove="var r = this.getBoundingClientRect(); this.style.setProperty('--mouse-x', `${event.clientX - r.left}px`); this.style.setProperty('--mouse-y', `${event.clientY - r.top}px`);" style="transition-delay: 150ms;">
+                    
+                    <div class="relative z-10 flex flex-col gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#10B981] group-hover:bg-[#10B981]/20 group-hover:scale-105 transition-all duration-500">
+                            <iconify-icon icon="ph:books-duotone" class="text-[2rem]"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="font-sans font-bold text-white text-[1.6rem] tracking-tight mb-2">Temas abordados</h3>
+                            <p class="font-sans text-white/70 text-[1.05rem] leading-[1.6] font-light">
+                                Entre os principais temas explorados nos estudos estão:
+                            </p>
+                        </div>
                     </div>
-                    <div class="space-y-4 w-full">
-                        <h3 class="font-sans font-bold text-[#0B1F3A] text-[1.25rem] tracking-tight transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">Avance de forma progressiva</h3>
-                        <p class="font-sans text-[#4A5568] text-[0.95rem] md:text-[1rem] leading-[1.75] opacity-90 transition-all duration-500 hover:text-[#059669] hover:scale-[1.01] hover:-translate-y-0.5 origin-left transform block w-full">
-                            Os temas são organizados em uma sequência estruturada, facilitando o crescimento espiritual e bíblico.
-                        </p>
+                    
+                    <div class="relative z-10 flex flex-col items-start gap-3">
+                        <div class="px-5 py-2.5 rounded-full bg-[#0B1120]/60 border border-white/10 text-white/80 font-sans text-[0.95rem] flex items-center gap-2 hover:bg-white/10 hover:text-white hover:border-[#10B981]/40 transition-all duration-300 cursor-default">
+                            <iconify-icon icon="ph:check-circle-fill" class="text-[#10B981]"></iconify-icon>
+                            <span class="font-medium">Confiança na Bíblia</span>
+                        </div>
+                        <div class="px-5 py-2.5 rounded-full bg-[#0B1120]/60 border border-white/10 text-white/80 font-sans text-[0.95rem] flex items-center gap-2 hover:bg-white/10 hover:text-white hover:border-[#10B981]/40 transition-all duration-300 cursor-default">
+                            <iconify-icon icon="ph:check-circle-fill" class="text-[#10B981]"></iconify-icon>
+                            <span class="font-medium">Caráter de Deus</span>
+                        </div>
+                        <div class="px-5 py-2.5 rounded-full bg-[#0B1120]/60 border border-white/10 text-white/80 font-sans text-[0.95rem] flex items-center gap-2 hover:bg-white/10 hover:text-white hover:border-[#10B981]/40 transition-all duration-300 cursor-default">
+                            <iconify-icon icon="ph:check-circle-fill" class="text-[#10B981]"></iconify-icon>
+                            <span class="font-medium">Propósito da vida</span>
+                        </div>
+                        <div class="px-5 py-2.5 rounded-full bg-[#0B1120]/60 border border-white/10 text-white/80 font-sans text-[0.95rem] flex items-center gap-2 hover:bg-white/10 hover:text-white hover:border-[#10B981]/40 transition-all duration-300 cursor-default">
+                            <iconify-icon icon="ph:check-circle-fill" class="text-[#10B981]"></iconify-icon>
+                            <span class="font-medium">Ensinamentos centrais da fé cristã</span>
+                        </div>
                     </div>
                 </div>
 
             </div>
+
         </div>
     </section>
 
@@ -704,37 +835,13 @@
             // Initial Entrance Animation Path (Welcome Message included unconditionally)
             tl.to("#main-nav", { y: 0, duration: 1.2, ease: "power4.out" })
               .fromTo(".text-reveal-content", 
-                  { opacity: 0, filter: "blur(12px)", y: 20 },
-                  { opacity: 1, filter: "blur(0px)", y: 0, duration: 1.2, ease: "expo.out" }, "-=0.8")
+                  { opacity: 0, y: 30 },
+                  { opacity: 1, y: 0, duration: 1.2, ease: "expo.out" }, "-=0.8")
               .to("#hero-btns", { y: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=0.8")
               .to("#scroll-indicator", { opacity: 1, duration: 1 }, "-=0.5");
 
-            // Scroll-driven Blur & Fade (In/Out)
-            const scrollTl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: ".hero-content",
-                    start: "10% top",
-                    end: "bottom top",
-                    scrub: 1,
-                }
-            });
-
-            // Parallax element - moves UP slightly faster to avoid overlap with second fold
-            gsap.to("#welcome-message, #hero-btns", {
-                scrollTrigger: {
-                    trigger: ".hero-content",
-                    start: "top top",
-                    end: "bottom top",
-                    scrub: 1,
-                },
-                y: -100, // Move UP to escape the second fold
-                ease: "none"
-            });
-
-            // Gentle fade out much later in the scroll
-            scrollTl
-                .to(".text-reveal-content", { y: "20%", opacity: 0, stagger: 0.1, duration: 1 }, 0)
-                .to("#welcome-message", { filter: "blur(5px)", opacity: 0, scale: 0.95, duration: 1 }, 0);
+            // The aggressive fade-out and parallax for the welcome message was removed 
+            // because it caused the text to be perceived as 'hidden or overlapped' prematurely during scroll.
 
             // 3. Navbar Scroll Effect
             ScrollTrigger.create({
@@ -752,7 +859,7 @@
                     scrollTrigger: {
                         trigger: item,
                         start: "top 95%", // Earlier trigger so it's evident immediately
-                        toggleActions: "play none none reverse",
+                        toggleActions: "play none none none",
                     },
                     opacity: 1,
                     y: 0,
@@ -768,7 +875,7 @@
                 scrollTrigger: {
                     trigger: '.reveal-card-solid',
                     start: "top 95%",
-                    toggleActions: "play none none reverse",
+                    toggleActions: "play none none none",
                 },
                 y: 0,
                 duration: 0.8,
@@ -832,7 +939,7 @@
                         scrollTrigger: {
                             trigger: methodBlocks[0],
                             start: "top 85%",
-                            toggleActions: "play none none reverse"
+                            toggleActions: "play none none none"
                         },
                         y: 0,
                         opacity: 1,
@@ -842,7 +949,112 @@
                     }
                 );
             }
+
+            // 7. Third Fold "Sobre" Animations
+            const sobreRevealUp = document.querySelectorAll('.reveal-up-sobre');
+            const sobreRevealLeft = document.querySelectorAll('.reveal-left-sobre');
+
+            if(sobreRevealUp.length > 0) {
+                gsap.fromTo(sobreRevealUp, 
+                    { y: 60, opacity: 0 },
+                    {
+                        scrollTrigger: {
+                            trigger: "#sobre",
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        },
+                        y: 0,
+                        opacity: 1,
+                        duration: 1.4,
+                        ease: "expo.out",
+                        stagger: 0.1
+                    }
+                );
+            }
+
+            if(sobreRevealLeft.length > 0) {
+                gsap.fromTo(sobreRevealLeft,
+                    { x: -60, opacity: 0 },
+                    {
+                        scrollTrigger: {
+                            trigger: ".reveal-left-sobre",
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        },
+                        x: 0,
+                        opacity: 1,
+                        duration: 1.5,
+                        ease: "expo.out"
+                    }
+                );
+            }
+
+            // 8. Fourth Fold "Imersão" Animations (Glow Cards)
+            const glowRevealUp = document.querySelectorAll('.reveal-up-glow');
+            const glowRevealLeft = document.querySelectorAll('.reveal-left-glow');
+
+            if(glowRevealUp.length > 0) {
+                gsap.fromTo(glowRevealUp, 
+                    { y: 40, opacity: 0 },
+                    {
+                        scrollTrigger: {
+                            trigger: "#estudos",
+                            start: "top 75%",
+                            toggleActions: "play none none none"
+                        },
+                        y: 0,
+                        opacity: 1,
+                        duration: 1,
+                        ease: "power3.out",
+                        stagger: 0.15
+                    }
+                );
+            }
+
+            if(glowRevealLeft.length > 0) {
+                gsap.fromTo(glowRevealLeft,
+                    { x: 50, opacity: 0 }, // sliding from right to left
+                    {
+                        scrollTrigger: {
+                            trigger: ".reveal-left-glow",
+                            start: "top 75%",
+                            toggleActions: "play none none none"
+                        },
+                        x: 0,
+                        opacity: 1,
+                        duration: 1.2,
+                        ease: "power3.out",
+                        stagger: 0.2
+                    }
+                );
+            }
+
+            // 9. Smooth Scroll Anchor Navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        lenis.scrollTo(targetElement, {
+                            offset: -80, // Offset for fixed navbar height
+                            duration: 1.2,
+                            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+                        });
+                    }
+                });
+            });
         }
     </script>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/message/GNEJWF5DS2VHF1" target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[100] w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(37,211,102,0.4)] transition-all duration-300 hover:scale-110 hover:shadow-[0_12px_32px_rgba(37,211,102,0.6)] group">
+        <iconify-icon icon="ph:whatsapp-logo-fill" class="text-3xl md:text-4xl transition-transform duration-300 group-hover:-rotate-[-8deg]"></iconify-icon>
+        
+        <!-- Ripple effect behind -->
+        <div class="absolute inset-0 rounded-full border-2 border-[#25D366] opacity-0 group-hover:animate-[ping_2s_infinite]"></div>
+    </a>
 </body>
 </html>
